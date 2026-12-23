@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>IntentDesk</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body style="--accent:#5f42b4;--tint:#f0eaff">
+<header><b><span class="logo">01</span>IntentDesk</b><small>NATURAL LANGUAGE PROCESSING</small></header>
+<h1>Where should this ticket go?</h1>
+<p>Train a text classifier, see which words changed its decision and audit misrouted examples.</p>
+<main>
+  <section class="panel"><h2>Incoming ticket</h2>
+<label>Message<textarea id="message" rows="3" maxlength="500"></textarea></label>
+<button class="primary" id="train">Train &amp; classify →</button>
+<details open>
+  <summary>Training examples</summary>
+  <label>One label | message per line<textarea id="training" rows="10" maxlength="16000" wrap="off"></textarea></label>
+  <small>Use 2–8 labels, at least two examples per label and up to 120 rows.</small>
+</details>
+<p id="status"></p>
+
+    <div class="row"><button id="reset">Load example</button><button id="export">Export JSON ↓</button></div>
+    <div id="error" role="alert"></div>
+  </section>
+  <section class="panel" id="output" aria-label="Results"></section>
+</main>
+<footer><span>ASTRA LABS　 /　 23 DEC 2026</span><span>Runs locally · Reload to reset</span></footer>
+<script src="common.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
